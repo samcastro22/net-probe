@@ -1,0 +1,9 @@
+services:
+  default:
+    image: python:3.12-slim
+    command: ["sleep", "infinity"]
+  db:
+    image: python:3.12-slim
+    command: ["python3", "-m", "http.server", "8080"]
+networks:
+  default: {}

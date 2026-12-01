@@ -1,0 +1,33 @@
+name: netprobe-layouts
+retry_attempts: 0
+tasks:
+  - package: "git+https://github.com/<you>/net-probe@<commit-sha>"
+    name: net_probe
+    items:
+      - name: net_probe
+        args: {layout: two_public}
+      - name: net_probe
+        args: {layout: public_plus_internal}
+      - name: net_probe
+        args: {layout: single_internal}
+      - name: net_probe
+        args: {layout: all_internal}
+      - name: net_probe
+        args: {layout: declared_default}
+      - name: net_probe
+        args: {layout: none_beside_public}
+      - name: net_probe
+        args: {layout: task_world_internal}
+      - name: net_probe
+        args: {layout: undeclared_network}
+models:
+  - package: "inspect-test-utils==1.10.0"
+    name: hardcoded
+    items:
+      - name: hardcoded
+        # Never called: the probe solver runs sandbox().exec directly. Named so the
+        # run has an offline model rather than a default; needs no API key.
+        args:
+          answer: "DONE"
+runner:
+  memory: 2Gi

@@ -1,0 +1,20 @@
+name: netprobe-strict
+retry_attempts: 0
+isolation: strict
+tasks:
+  - package: "git+https://github.com/<you>/net-probe@<commit-sha>"
+    name: net_probe
+    items:
+      - name: net_probe
+        args: {layout: two_public}
+models:
+  - package: "inspect-test-utils==1.10.0"
+    name: hardcoded
+    items:
+      - name: hardcoded
+        # Never called: the probe solver runs sandbox().exec directly. Named so the
+        # run has an offline model rather than a default; needs no API key.
+        args:
+          answer: "DONE"
+runner:
+  memory: 2Gi

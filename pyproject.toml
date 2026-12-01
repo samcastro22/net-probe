@@ -1,0 +1,13 @@
+[project]
+name = "net-probe"
+version = "0.1.0"
+description = "Probe sandbox egress for Hawk compose network layouts (review of METR/hawk#2834)"
+requires-python = ">=3.13"
+dependencies = ["inspect-ai", "pyyaml"]
+
+[project.entry-points.inspect_ai]
+net_probe = "net_probe._registry"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

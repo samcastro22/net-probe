@@ -61,8 +61,12 @@ def probe(services: list[str]) -> inspect_ai.solver.Solver:
 
 @inspect_ai.task
 def net_probe(layout: str) -> inspect_ai.Task:
-    """One sample whose sandbox is compose/<layout>.yaml; a solver runs the probe."""
-    compose = _COMPOSE / f"{layout}.yaml"
+    """One sample whose sandbox is compose/<layout>.compose.yaml; a solver runs the probe.
+
+    The name must end in `compose.yaml`: Hawk's k8s sandbox converts a file as
+    Docker Compose only then, and loads anything else as raw Helm values.
+    """
+    compose = _COMPOSE / f"{layout}.compose.yaml"
     if not compose.is_file():
         raise ValueError(f"unknown layout {layout!r}")
     services = list(yaml.safe_load(compose.read_text())["services"])
